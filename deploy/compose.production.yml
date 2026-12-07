@@ -1,0 +1,5 @@
+services:
+  api:
+    environment:
+      SEED_DEMO: "false"
+      DEV_LOG_OTP: "false"
