@@ -1,0 +1,54 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: var(--color-brand);
+  background:
+    radial-gradient(ellipse at 8% 78%, rgb(114 172 244 / 22%), transparent 46%),
+    radial-gradient(ellipse at 90% 13%, rgb(137 158 249 / 21%), transparent 42%),
+    radial-gradient(ellipse at 93% 90%, rgb(166 149 239 / 14%), transparent 36%);
+}
+
+.backdrop::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: radial-gradient(circle, rgb(30 63 208 / 17%) 1px, transparent 1.5px) 0 0 / 25px 25px;
+  mask-image: radial-gradient(ellipse at center, transparent 25%, black 85%);
+}
+
+.backdrop svg {
+  position: absolute;
+  height: auto;
+  stroke-width: 1;
+  opacity: .14;
+}
+
+.pulse { top: 13%; left: 8%; width: clamp(52px, 10vw, 144px); transform: rotate(-12deg); }
+.stethoscope { right: 7%; bottom: 12%; width: clamp(52px, 10vw, 144px); transform: rotate(13deg); }
+.clipboard { top: 19%; right: 9%; width: clamp(34px, 6vw, 86px); transform: rotate(12deg); }
+.peers { bottom: 13%; left: 9%; width: clamp(38px, 7vw, 100px); transform: rotate(-9deg); }
+.chat { top: 48%; right: 4%; width: clamp(26px, 4vw, 52px); transform: rotate(12deg); }
+.plusTop,
+.plusBottom { width: clamp(19px, 3vw, 42px); }
+.plusTop { top: 11%; right: 27%; }
+.plusBottom { bottom: 8%; left: 26%; transform: rotate(18deg); }
+
+:global(html[data-theme='dark']) .backdrop {
+  background:
+    radial-gradient(ellipse at 8% 78%, rgb(71 113 188 / 18%), transparent 46%),
+    radial-gradient(ellipse at 90% 13%, rgb(86 103 193 / 18%), transparent 42%);
+}
+
+:global(html[data-theme='dark']) .backdrop::before {
+  background-image: radial-gradient(circle, rgb(155 180 255 / 19%) 1px, transparent 1.5px);
+}
+
+@media (max-width: 767px) {
+  .pulse { top: 4%; left: 8%; }
+  .clipboard { top: 5%; right: 9%; }
+  .stethoscope,
+  .peers { bottom: 3%; }
+  .chat,
+  .plusBottom { display: none; }
+}

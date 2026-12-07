@@ -1,0 +1,50 @@
+{
+  "name": "@wishmd/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc-watch -p tsconfig.build.json --onSuccess \"node dist/src/main.js\"",
+    "start": "node dist/src/main.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node dist/src/db/migrate.js",
+    "db:studio": "drizzle-kit studio",
+    "seed": "node dist/src/db/seed.js",
+    "seed:community": "node dist/src/db/seed-community.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/platform-socket.io": "^11.1.0",
+    "@nestjs/throttler": "^6.4.0",
+    "@nestjs/websockets": "^11.1.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "cookie": "^1.0.2",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.0",
+    "nodemailer": "^7.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "socket.io": "^4.8.1",
+    "drizzle-orm": "^0.44.0",
+    "pg": "^8.13.0",
+    "@paralleldrive/cuid2": "^2.2.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "tsc-watch": "^6.2.1",
+    "typescript": "^5.7.0",
+    "drizzle-kit": "^0.31.0",
+    "@types/pg": "^8.11.10"
+  }
+}

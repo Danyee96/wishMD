@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+
+/* ---------- WishMD design tokens (Apple-style glass on a soft blue field) ---------- */
+@theme {
+  --color-brand: #1e3fd0;
+  --color-brand-600: #1a35b8;
+  --color-brand-700: #152b96;
+  --color-navy: #0b1a4a;
+  --color-ink: #0b1a4a;
+  --color-ink-2: #3d4566;
+  --color-ink-3: #6b7290;
+  --color-canvas: #f3f5fb;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-brand-solid: #1e3fd0;
+  --color-danger-solid: #c42b2b;
+  --color-danger-subtle: #fef2f2;
+  --color-warning-subtle: #fffbeb;
+  --color-tint: #eef2ff;
+  --color-line: rgba(11, 26, 74, 0.08);
+  --color-good: #12805c;
+  --color-warn: #b45309;
+  --color-bad: #c42b2b;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+
+  --radius-glass: 1.5rem;
+  --shadow-glass: 0 1px 1px rgba(11, 26, 74, 0.04), 0 8px 32px rgba(11, 26, 74, 0.08);
+  --shadow-float: 0 2px 4px rgba(11, 26, 74, 0.04), 0 20px 48px rgba(11, 26, 74, 0.14);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #0c1221;
+  --color-surface: #1a2438;
+  --color-surface-hover: #25334c;
+  --color-brand: #9bb4ff;
+  --color-brand-600: #b3c5ff;
+  --color-brand-700: #d3ddff;
+  --color-navy: #e7edff;
+  --color-ink: #edf2ff;
+  --color-ink-2: #c1cde5;
+  --color-ink-3: #9caecb;
+  --color-tint: #202d4b;
+  --color-line: rgb(173 195 235 / 19%);
+  --color-good: #72dcb2;
+  --color-warn: #ffc578;
+  --color-bad: #ffa5a9;
+  --color-danger-subtle: #372333;
+  --color-warning-subtle: #372e26;
+  --shadow-glass: 0 8px 32px rgb(0 0 0 / 24%);
+  --shadow-float: 0 20px 48px rgb(0 0 0 / 46%);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-brand) 23%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+}
+
+/* The soft colour field behind the glass. Fixed so panels refract as you scroll. */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 8% -10%, rgba(30, 63, 208, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(1000px 800px at 60% 110%, rgba(124, 58, 237, 0.10), transparent 60%),
+    linear-gradient(180deg, #f6f8fd 0%, #eef2fb 100%);
+}
+
+@layer components {
+  /* Liquid-glass surface */
+  .glass {
+    background: color-mix(in srgb, var(--color-surface) 58%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+      var(--shadow-glass),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 rgba(11, 26, 74, 0.03);
+    border-radius: var(--radius-glass);
+  }
+  .glass-strong {
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  .glass-tint {
+    background: linear-gradient(135deg, rgba(30, 63, 208, 0.92), rgba(37, 99, 235, 0.86));
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 16px 40px rgba(30, 63, 208, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: white;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-[15px] font-semibold transition
+      disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap;
+  }
+  .btn-sm {
+    @apply h-9 px-4 text-sm;
+  }
+  .btn-primary {
+    @apply text-white;
+    background: linear-gradient(180deg, #2a4ce0 0%, #1e3fd0 100%);
+    box-shadow:
+      0 6px 18px rgba(30, 63, 208, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #2445d6 0%, #1a35b8 100%);
+  }
+  .btn-glass {
+    @apply text-ink;
+    background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(11, 26, 74, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .btn-glass:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  }
+  .btn-ghost {
+    @apply text-ink-2 hover:bg-surface-hover;
+  }
+  .btn-danger {
+    @apply text-white bg-danger-solid hover:bg-[#a82222];
+  }
+
+  .field {
+    @apply w-full rounded-2xl px-4 h-12 text-[15px] text-ink placeholder:text-ink-3 outline-none transition;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(11, 26, 74, 0.1);
+    box-shadow: inset 0 1px 2px rgba(11, 26, 74, 0.04);
+  }
+  .field:focus {
+    border-color: color-mix(in srgb, var(--color-brand) 65%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-brand) 18%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  }
+  textarea.field {
+    @apply h-auto py-3 leading-relaxed;
+  }
+  select.field {
+    @apply pr-10 appearance-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236b7290' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+  .label {
+    @apply block text-[13px] font-semibold text-ink-2 mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 h-7 text-[13px] font-medium;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(11, 26, 74, 0.08);
+  }
+  .chip-blue {
+    @apply text-brand;
+    background: color-mix(in srgb, var(--color-brand) 8%, transparent);
+    border-color: color-mix(in srgb, var(--color-brand) 14%, transparent);
+  }
+  .chip-green {
+    @apply text-good;
+    background: color-mix(in srgb, var(--color-good) 8%, transparent);
+    border-color: color-mix(in srgb, var(--color-good) 16%, transparent);
+  }
+  .chip-amber {
+    @apply text-warn;
+    background: color-mix(in srgb, var(--color-warn) 8%, transparent);
+    border-color: color-mix(in srgb, var(--color-warn) 16%, transparent);
+  }
+  .chip-red {
+    @apply text-bad;
+    background: color-mix(in srgb, var(--color-bad) 8%, transparent);
+    border-color: color-mix(in srgb, var(--color-bad) 16%, transparent);
+  }
+  .divider {
+    @apply h-px w-full bg-line;
+  }
+  .h-display {
+    @apply font-display tracking-[-0.01em] text-ink;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong,
+  .btn-glass {
+    background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@layer components {
+  html[data-theme='dark'] :is(.glass, .glass-strong, .btn-glass, .field) {
+    border-color: var(--color-line);
+  }
+
+  html[data-theme='dark'] :is(.glass, .glass-strong, .btn-glass) {
+    box-shadow: var(--shadow-glass);
+  }
+
+  html[data-theme='dark'] .field {
+    background-color: var(--color-canvas);
+  }
+
+  html[data-theme='dark'] .field:focus {
+    border-color: var(--color-brand);
+    background-color: var(--color-canvas);
+  }
+
+  html[data-theme='dark'] .chip {
+    border-color: var(--color-line);
+  }
+}
+
+html[data-theme='dark'] .app-backdrop {
+  background:
+    radial-gradient(1050px 620px at 8% -12%, #263765 0%, transparent 66%),
+    radial-gradient(750px 540px at 100% 0%, #193853 0%, transparent 67%),
+    radial-gradient(900px 640px at 78% 110%, #211c3b 0%, transparent 68%),
+    var(--color-canvas);
+}

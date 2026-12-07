@@ -1,0 +1,15 @@
+node_modules
+dist
+.next
+.turbo
+*.log
+.env
+.env.*
+!.env.example
+apps/api/uploads
+backups/
+deploy/data/
+*.dump
+*.tsbuildinfo
+coverage
+.DS_Store

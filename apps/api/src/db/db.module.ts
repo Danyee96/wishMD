@@ -1,0 +1,40 @@
+import { Global, Inject, Injectable, Module, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { drizzle, NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
+import * as schema from './schema';
+
+export type Db = NodePgDatabase<typeof schema>;
+export const DB = Symbol('DB');
+export const PG_POOL = Symbol('PG_POOL');
+
+/** Inject the Drizzle client with `@InjectDb() private db: Db`. */
+export const InjectDb = () => Inject(DB);
+
+@Injectable()
+class PoolCloser implements OnModuleDestroy {
+  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+  async onModuleDestroy() {
+    await this.pool.end();
+  }
+}
+
+@Global()
+@Module({
+  providers: [
+    {
+      provide: PG_POOL,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) =>
+        new Pool({ connectionString: config.getOrThrow<string>('DATABASE_URL'), max: 20 }),
+    },
+    {
+      provide: DB,
+      inject: [PG_POOL],
+      useFactory: (pool: Pool): Db => drizzle(pool, { schema }),
+    },
+    PoolCloser,
+  ],
+  exports: [DB],
+})
+export class DbModule {}
