@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import nodemailer, { Transporter } from 'nodemailer';
 
@@ -11,8 +11,10 @@ export class MailService {
   private readonly logger = new Logger(MailService.name);
   private transporter: Transporter | null = null;
   private readonly from: string;
+  private readonly production: boolean;
 
   constructor(config: ConfigService) {
+    this.production = config.get('NODE_ENV') === 'production';
     this.from = config.get('MAIL_FROM') ?? 'WishMD <no-reply@wishmd.pk>';
     const host = config.get<string>('SMTP_HOST');
     if (host) {
@@ -27,6 +29,9 @@ export class MailService {
 
   async send(to: string, subject: string, text: string, html?: string) {
     if (!this.transporter) {
+      if (this.production) {
+        throw new ServiceUnavailableException('Email delivery is unavailable.');
+      }
       this.logger.warn(`[mail disabled] to=${to} subject="${subject}"\n${text}`);
       return;
     }

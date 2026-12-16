@@ -3,3 +3,8 @@ services:
     environment:
       SEED_DEMO: "false"
       DEV_LOG_OTP: "false"
+  caddy:
+    ports: !override
+      - "${WISHMD_INGRESS_BIND_IP:?set the private edge network gateway}:4080:8080"
+    volumes: !override
+      - ./deploy/Caddyfile.upstream:/etc/caddy/Caddyfile:ro
