@@ -104,13 +104,13 @@ export function AuthorHead({ author, post, right }: { author: Person; post: Post
           <HcpBadge person={author} />
         </div>
         {author.headline && <p className="truncate text-[13px] text-ink-3">{author.headline}</p>}
-        <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-ink-3">
+        <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-ink-3">
           <Link href={`/p/${post.id}`} className="hover:underline">{timeAgo(post.createdAt)}</Link>
           {post.editedAt && <span>· edited</span>}
           <span>·</span>
           <AudienceChip audience={post.audience} specialty={post.specialty?.name} />
           {post.group && (
-            <Link href={`/groups/${post.group.slug}`} className="chip !h-6 !px-2 text-[11px] hover:bg-surface">
+            <Link href={`/groups/${post.group.slug}`} className="chip !h-6 !px-2 text-[11px] text-ink-2 hover:bg-surface-hover hover:text-ink">
               {post.group.name}
             </Link>
           )}
