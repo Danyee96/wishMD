@@ -101,9 +101,9 @@ jobs:
             fi
           done
 
-          mkdir "$work/source"
-          git archive HEAD | tar -xf - -C "$work/source"
-          rsync -rlt --exclude='.env*'             -e "$rsync_shell" "$work/source/" "$target:$VPS_APP_DIR/"
+          mkdir -m 0750 "$work/source"
+          git -c tar.umask=0022 archive HEAD | tar -xpf - -C "$work/source"
+          rsync -rltp --exclude='.env*'             -e "$rsync_shell" "$work/source/" "$target:$VPS_APP_DIR/"
 
           ssh "${ssh_opts[@]}" "$target" "bash -se -- '$WISHMD_INGRESS_BIND_IP'" <<'REMOTE'
           set -euo pipefail
