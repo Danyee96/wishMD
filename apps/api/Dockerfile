@@ -16,7 +16,8 @@ FROM node:22-alpine AS run
 ENV NODE_ENV=production
 WORKDIR /app
 # ffmpeg converts uploaded videos to web MP4 and makes thumbnails
-RUN apk add --no-cache ffmpeg && addgroup -S app && adduser -S app -G app
+RUN apk add --no-cache ffmpeg && addgroup -S app && adduser -S app -G app \
+ && mkdir -p /app/uploads && chown app:app /app/uploads
 COPY --from=build /out/node_modules ./node_modules
 COPY --from=build /out/package.json ./package.json
 COPY --from=build /repo/apps/api/dist ./dist

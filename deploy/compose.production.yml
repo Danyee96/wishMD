@@ -1,10 +1,23 @@
 services:
+  minio:
+    profiles: [object-storage]
+  minio-init:
+    profiles: [object-storage]
   api:
     environment:
       SEED_DEMO: "false"
       DEV_LOG_OTP: "false"
+      S3_ENDPOINT: ""
+      UPLOAD_DIR: /app/uploads
+    depends_on: !override
+      postgres:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
   caddy:
     ports: !override
       - "${WISHMD_INGRESS_BIND_IP:?set the private edge network gateway}:4080:8080"
     volumes: !override
       - ./deploy/Caddyfile.upstream:/etc/caddy/Caddyfile:ro
+volumes:
+  uploads:
